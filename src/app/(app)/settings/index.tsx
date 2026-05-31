@@ -23,6 +23,8 @@ export default function SettingsIndexScreen() {
     <>
       <Stack.Screen options={{ title: 'Settings' }} />
       <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={styles.scroll}>
+        <Row label="My hobbies" href="/settings/hobbies" />
+        <Row label="Atelier Plus" href="/settings/upgrade" />
         <Row label="Privacy" href="/settings/privacy" />
         <Row label="Account & security" href="/settings/account" />
         <View style={styles.spacer} />

@@ -65,7 +65,7 @@ supabase/
 
 ## Status
 
-**Milestones 0–7 complete:**
+**Milestones 0–8 complete:**
 - Scaffold, full Postgres schema with Row-Level Security, auth + redirect gate
 - Multi-step create-profile wizard (username, general-area, 1–2 hobbies + experience, gender, 18+, privacy)
 - Community board per hobby — sections, posts, comments, text search, new-post composer
@@ -77,7 +77,8 @@ supabase/
 - **Group chat** — create a group from people you follow, group thread (realtime), leave/mute; groups share the inbox with 1:1 chats
 - **Profile tags** (up to 10, add/remove) shown on profiles; **image compression** before upload
 - **Settings** (⚙️ on the Profile tab) — privacy toggles (visibility, who-can-message/follow, search/area/online), change password, disable/delete account
+- **Atelier Plus (paid tier)** — manage-hobbies screen + paywall; the hobby cap is DB-enforced by tier (free 1–2, Plus up to 10). Billing is a dev stub — wire RevenueCat (mobile) / Stripe (web) before launch.
 
 All verified: TypeScript typecheck, web bundle, and multi-user API + realtime-delivery checks.
 
-Next up — **Milestone 8:** Atelier Plus (paid tier / paywall). See the plan for the full roadmap (push notifications, moderation tools).
+Remaining roadmap — **M9:** push notifications (needs devices); **M10:** moderation/reports.

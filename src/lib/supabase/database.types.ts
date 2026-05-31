@@ -1007,6 +1007,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_hobby: {
+        Args: { p_experience: number; p_hobby_id: number }
+        Returns: undefined
+      }
       add_profile_tag: { Args: { p_label: string }; Returns: undefined }
       complete_onboarding: {
         Args: {
@@ -1025,6 +1029,10 @@ export type Database = {
       create_group_conversation: {
         Args: { p_member_ids: string[]; p_title: string }
         Returns: string
+      }
+      dev_set_subscription: {
+        Args: { p_tier: Database["public"]["Enums"]["subscription_tier_t"] }
+        Returns: undefined
       }
       followers_of: {
         Args: { p: string }

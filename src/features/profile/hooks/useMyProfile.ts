@@ -19,13 +19,14 @@ export type FullProfile = {
   avatar_path: string | null;
   gender: string | null;
   gender_visible: boolean;
+  tier: string;
   area: { id: number; display_name: string } | null;
   profile_hobbies: ProfileHobby[];
   profile_tags: ProfileTag[];
 };
 
 const SELECT =
-  'id, username, display_name, bio, avatar_path, gender, gender_visible, area:areas(id, display_name), profile_hobbies(experience_level, is_primary, hobby:hobbies(id, slug, display_name)), profile_tags(tag:tags(id, display_name))';
+  'id, username, display_name, bio, avatar_path, gender, gender_visible, tier, area:areas(id, display_name), profile_hobbies(experience_level, is_primary, hobby:hobbies(id, slug, display_name)), profile_tags(tag:tags(id, display_name))';
 
 export function useMyProfile(userId?: string) {
   return useQuery({
