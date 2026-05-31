@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { supabase } from '@/lib/supabase/client';
 import { uploadImage } from '@/lib/supabase/storage';
+import { compressImage } from '@/utils/image';
 import { useSessionStore } from '@/stores/session';
 import type { FeedPost, PostVisibility } from '../types';
 
@@ -20,7 +21,8 @@ export function useCreateFeedPost() {
       let image_paths: string[] = [];
       if (input.imageUri) {
         const path = `${uid}/post_${Date.now()}.jpg`;
-        await uploadImage('post-images', path, input.imageUri, 'image/jpeg');
+        const uri = await compressImage(input.imageUri, 1080);
+        await uploadImage('post-images', path, uri, 'image/jpeg');
         image_paths = [path];
       }
       const { error } = await supabase.from('posts').insert({

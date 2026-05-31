@@ -5,7 +5,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/Button';
 import { useStartConversation } from '@/features/chat/hooks/useStartConversation';
 import { Avatar } from '@/features/profile/components/Avatar';
-import { CountsRow, HobbyBadges } from '@/features/profile/components/ProfileDetails';
+import { CountsRow, HobbyBadges, TagChips } from '@/features/profile/components/ProfileDetails';
 import { useProfileByUsername } from '@/features/profile/hooks/useProfileByUsername';
 import { useToggleFollow } from '@/features/profile/hooks/useToggleFollow';
 import { useTheme } from '@/hooks/use-theme';
@@ -62,6 +62,7 @@ export default function UserProfileScreen() {
             username={profile.username}
           />
           <HobbyBadges hobbies={profile.profile_hobbies} />
+          <TagChips tags={profile.profile_tags} />
 
           {profile.bio ? <ThemedText type="small">{profile.bio}</ThemedText> : null}
 

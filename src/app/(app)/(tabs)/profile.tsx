@@ -10,10 +10,12 @@ import { signOut } from '@/features/auth/hooks/useAuthActions';
 import { Avatar } from '@/features/profile/components/Avatar';
 import { CountsRow, HobbyBadges } from '@/features/profile/components/ProfileDetails';
 import { useMyProfile } from '@/features/profile/hooks/useMyProfile';
+import { useAddTag, useRemoveTag } from '@/features/profile/hooks/useProfileTags';
 import { useUpdateProfile } from '@/features/profile/hooks/useUpdateProfile';
 import { useTheme } from '@/hooks/use-theme';
 import { supabase } from '@/lib/supabase/client';
 import { uploadImage } from '@/lib/supabase/storage';
+import { compressImage } from '@/utils/image';
 import { useSessionStore } from '@/stores/session';
 
 export default function ProfileScreen() {
@@ -23,6 +25,8 @@ export default function ProfileScreen() {
 
   const { data: profile, isLoading } = useMyProfile(userId);
   const update = useUpdateProfile(userId);
+  const addTag = useAddTag(userId);
+  const removeTag = useRemoveTag(userId);
   const counts = useQuery({
     queryKey: ['followCounts', userId],
     enabled: !!userId,
@@ -35,6 +39,16 @@ export default function ProfileScreen() {
   const [editingBio, setEditingBio] = useState(false);
   const [bioDraft, setBioDraft] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [tagDraft, setTagDraft] = useState('');
+
+  const tags = (profile?.profile_tags ?? [])
+    .map((t) => t.tag)
+    .filter((t): t is { id: number; display_name: string } => !!t);
+
+  function addTagNow() {
+    const v = tagDraft.trim();
+    if (v) addTag.mutate(v, { onSuccess: () => setTagDraft('') });
+  }
 
   async function changeAvatar() {
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -49,7 +63,8 @@ export default function ProfileScreen() {
     setUploading(true);
     try {
       const path = `${userId}/avatar_${Date.now()}.jpg`;
-      await uploadImage('avatars', path, res.assets[0].uri, 'image/jpeg');
+      const uri = await compressImage(res.assets[0].uri, 512);
+      await uploadImage('avatars', path, uri, 'image/jpeg');
       await update.mutateAsync({ avatar_path: path });
     } finally {
       setUploading(false);
@@ -132,6 +147,40 @@ export default function ProfileScreen() {
         )}
       </View>
 
+      <View style={styles.section}>
+        <ThemedText type="smallBold">Hobby tags ({tags.length}/10)</ThemedText>
+        {tags.length ? (
+          <View style={styles.tagWrap}>
+            {tags.map((t) => (
+              <Pressable
+                key={t.id}
+                onPress={() => removeTag.mutate(t.id)}
+                style={[styles.tagChip, { backgroundColor: theme.backgroundSelected }]}>
+                <ThemedText type="small">#{t.display_name} ✕</ThemedText>
+              </Pressable>
+            ))}
+          </View>
+        ) : (
+          <ThemedText type="small" themeColor="textSecondary">
+            Add up to 10 tags so people can find you.
+          </ThemedText>
+        )}
+        {tags.length < 10 ? (
+          <View style={styles.tagAddRow}>
+            <View style={{ flex: 1 }}>
+              <TextField
+                placeholder="Add a tag…"
+                autoCapitalize="none"
+                value={tagDraft}
+                onChangeText={setTagDraft}
+                onSubmitEditing={addTagNow}
+              />
+            </View>
+            <Button title="Add" loading={addTag.isPending} onPress={addTagNow} />
+          </View>
+        ) : null}
+      </View>
+
       <View style={styles.spacer} />
       <Button title="Sign out" variant="secondary" onPress={() => signOut()} />
     </ScrollView>
@@ -147,5 +196,8 @@ const styles = StyleSheet.create({
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   bioInput: { height: 90, paddingTop: 12, textAlignVertical: 'top' },
   editActions: { flexDirection: 'row', gap: 12, justifyContent: 'flex-end' },
+  tagWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  tagChip: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8 },
+  tagAddRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   spacer: { height: 8 },
 });

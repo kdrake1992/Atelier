@@ -24,6 +24,19 @@ function MessagesButton() {
   );
 }
 
+function SettingsButton() {
+  const router = useRouter();
+  return (
+    <Pressable
+      onPress={() => router.push('/settings')}
+      style={styles.btn}
+      accessibilityRole="button"
+      accessibilityLabel="Settings">
+      <ThemedText style={styles.icon}>⚙️</ThemedText>
+    </Pressable>
+  );
+}
+
 export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: true }}>
@@ -33,7 +46,10 @@ export default function TabsLayout() {
       />
       <Tabs.Screen name="board" options={{ title: 'Board' }} />
       <Tabs.Screen name="search" options={{ title: 'Search' }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
+      <Tabs.Screen
+        name="profile"
+        options={{ title: 'Profile', headerRight: () => <SettingsButton /> }}
+      />
     </Tabs>
   );
 }

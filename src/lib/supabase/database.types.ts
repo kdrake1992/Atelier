@@ -1007,6 +1007,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_profile_tag: { Args: { p_label: string }; Returns: undefined }
       complete_onboarding: {
         Args: {
           p_area_id: number

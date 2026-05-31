@@ -9,6 +9,8 @@ export type ProfileHobby = {
   hobby: { id: number; slug: string; display_name: string } | null;
 };
 
+export type ProfileTag = { tag: { id: number; display_name: string } | null };
+
 export type FullProfile = {
   id: string;
   username: string;
@@ -19,10 +21,11 @@ export type FullProfile = {
   gender_visible: boolean;
   area: { id: number; display_name: string } | null;
   profile_hobbies: ProfileHobby[];
+  profile_tags: ProfileTag[];
 };
 
 const SELECT =
-  'id, username, display_name, bio, avatar_path, gender, gender_visible, area:areas(id, display_name), profile_hobbies(experience_level, is_primary, hobby:hobbies(id, slug, display_name))';
+  'id, username, display_name, bio, avatar_path, gender, gender_visible, area:areas(id, display_name), profile_hobbies(experience_level, is_primary, hobby:hobbies(id, slug, display_name)), profile_tags(tag:tags(id, display_name))';
 
 export function useMyProfile(userId?: string) {
   return useQuery({
