@@ -21,4 +21,4 @@ Atelier is a HelloTalk-style social app, but for **hobbies**: find people/commun
 `npm run web` · `npm run typecheck` · `npm run supabase:start` · `npm run db:reset` · `npm run gen:types`
 
 ## Plan & status
-Full roadmap: `~/.claude/plans/hello-so-i-want-hashed-petal.md`. Milestones 0 and 1 are done: scaffold + schema + auth gate, full create-profile wizard, community board (sections/posts/comments/search), profiles + follow, and realtime 1:1 chat — all verified (typecheck, web bundle, two-user API + realtime). Next: Milestone 2 (Home post composer + feed) and beyond.
+Full roadmap: `~/.claude/plans/hello-so-i-want-hashed-petal.md`. Milestones 0–2 done & verified: scaffold + schema + auth gate; create-profile wizard; community board (sections/posts/comments/search); profiles + follow + message; realtime 1:1 chat; and the **Home feed** (composer with text/image/visibility, likes, comments, delete-own) with the **messages inbox moved behind a 💬 icon** in the Home header. Next: Milestone 3 (follows + follower/following lists) and beyond.

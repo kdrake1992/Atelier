@@ -15,8 +15,10 @@ import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/TextField';
 import { useComments, useCreateComment } from '@/features/board/hooks/useComments';
 import { usePost } from '@/features/board/hooks/usePosts';
+import { useDeletePost } from '@/features/feed/hooks/useFeedMutations';
 import { Avatar } from '@/features/profile/components/Avatar';
 import { useTheme } from '@/hooks/use-theme';
+import { useSessionStore } from '@/stores/session';
 import { timeAgo } from '@/utils/time';
 
 export default function PostDetailScreen() {
@@ -26,7 +28,16 @@ export default function PostDetailScreen() {
   const post = usePost(postId);
   const comments = useComments(postId);
   const createComment = useCreateComment(postId ?? '');
+  const me = useSessionStore((s) => s.session?.user?.id);
+  const del = useDeletePost();
+  const isMine = !!me && post.data?.author?.id === me;
   const [draft, setDraft] = useState('');
+
+  async function onDelete() {
+    if (!postId) return;
+    await del.mutateAsync(postId);
+    router.back();
+  }
 
   async function send() {
     const body = draft.trim();
@@ -37,7 +48,21 @@ export default function PostDetailScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ headerShown: true, title: 'Post' }} />
+      <Stack.Screen
+        options={{
+          headerShown: true,
+          title: 'Post',
+          headerRight: isMine
+            ? () => (
+                <Pressable onPress={onDelete} style={{ paddingHorizontal: 16 }}>
+                  <ThemedText type="smallBold" style={{ color: '#e5484d' }}>
+                    Delete
+                  </ThemedText>
+                </Pressable>
+              )
+            : undefined,
+        }}
+      />
       <KeyboardAvoidingView
         style={{ flex: 1, backgroundColor: theme.background }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

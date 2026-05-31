@@ -1089,6 +1089,7 @@ export type Database = {
       }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      soft_delete_post: { Args: { p_post_id: string }; Returns: undefined }
       start_direct_conversation: {
         Args: { other_profile_id: string }
         Returns: string

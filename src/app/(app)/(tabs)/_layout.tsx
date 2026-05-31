@@ -1,12 +1,57 @@
-import { Tabs } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { ThemedText } from '@/components/themed-text';
+import { useThreads } from '@/features/chat/hooks/useThreads';
+
+function MessagesButton() {
+  const router = useRouter();
+  const threads = useThreads();
+  const unread = (threads.data ?? []).reduce((n, t) => n + (t.unread || 0), 0);
+  return (
+    <Pressable
+      onPress={() => router.push('/messages')}
+      style={styles.btn}
+      accessibilityRole="button"
+      accessibilityLabel="Messages">
+      <ThemedText style={styles.icon}>💬</ThemedText>
+      {unread > 0 ? (
+        <View style={styles.badge}>
+          <ThemedText style={styles.badgeText}>{unread > 99 ? '99+' : unread}</ThemedText>
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
 
 export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: true }}>
-      <Tabs.Screen name="index" options={{ title: 'Home' }} />
+      <Tabs.Screen
+        name="index"
+        options={{ title: 'Home', headerRight: () => <MessagesButton /> }}
+      />
       <Tabs.Screen name="board" options={{ title: 'Board' }} />
       <Tabs.Screen name="search" options={{ title: 'Search' }} />
       <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  btn: { paddingHorizontal: 16, paddingVertical: 4 },
+  icon: { fontSize: 20 },
+  badge: {
+    position: 'absolute',
+    top: -2,
+    right: 8,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    paddingHorizontal: 4,
+    backgroundColor: '#e5484d',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: { color: '#fff', fontSize: 11, fontWeight: '700' },
+});

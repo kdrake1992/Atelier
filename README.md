@@ -65,13 +65,14 @@ supabase/
 
 ## Status
 
-**Milestones 0 & 1 complete (the Lean MVP):**
+**Milestones 0–2 complete:**
 - Scaffold, full Postgres schema with Row-Level Security, auth + redirect gate
 - Multi-step create-profile wizard (username, general-area, 1–2 hobbies + experience, gender, 18+, privacy)
 - Community board per hobby — sections, posts, comments, text search, new-post composer
 - Profiles (self + others), avatar upload, follow/unfollow, "Message" button
 - Real-time 1:1 chat — live inbox with unread badges, optimistic send, blocks + who-can-message enforced
+- **Home feed** — composer (text / image / public-or-followers visibility / hobby tag), likes, comments, delete-your-own; the **messages inbox now lives behind a 💬 icon** in the Home header
 
 All verified: TypeScript typecheck, web bundle, and two-user API + realtime-delivery checks.
 
-Next up — **Milestone 2:** Home post composer + feed. See the plan for the full roadmap (follows lists, search filters, groups, settings, paid tier, push, moderation).
+Next up — **Milestone 3:** follows + follower/following lists. See the plan for the full roadmap (search filters, groups, settings, paid tier, push, moderation).
