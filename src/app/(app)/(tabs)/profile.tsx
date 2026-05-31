@@ -81,7 +81,12 @@ export default function ProfileScreen() {
         </ThemedText>
       </View>
 
-      <CountsRow followers={counts.data?.followers ?? 0} following={counts.data?.following ?? 0} />
+      <CountsRow
+        followers={counts.data?.followers ?? 0}
+        following={counts.data?.following ?? 0}
+        profileId={profile.id}
+        username={profile.username}
+      />
 
       <HobbyBadges hobbies={profile.profile_hobbies} />
 

@@ -21,7 +21,13 @@ export function useToggleFollow(viewerId?: string) {
         if (error) throw error;
       }
     },
-    // Refresh any open profile views (counts + follow state).
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['profile'] }),
+    // Refresh profile views (counts + follow state), follow lists, and the feed
+    // (followers-only posts may become visible/hidden).
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['profile'] });
+      queryClient.invalidateQueries({ queryKey: ['followList'] });
+      queryClient.invalidateQueries({ queryKey: ['followCounts'] });
+      queryClient.invalidateQueries({ queryKey: ['feed'] });
+    },
   });
 }

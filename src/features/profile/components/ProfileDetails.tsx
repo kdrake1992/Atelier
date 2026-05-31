@@ -1,4 +1,5 @@
-import { StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
@@ -24,15 +25,36 @@ export function HobbyBadges({ hobbies }: { hobbies: ProfileHobby[] }) {
   );
 }
 
-export function CountsRow({ followers, following }: { followers: number; following: number }) {
+export function CountsRow({
+  followers,
+  following,
+  profileId,
+  username,
+}: {
+  followers: number;
+  following: number;
+  profileId?: string;
+  username?: string;
+}) {
+  const router = useRouter();
+  const go = (tab: 'followers' | 'following') => {
+    if (!profileId) return;
+    router.push(
+      `/connections?id=${profileId}&username=${encodeURIComponent(username ?? '')}&tab=${tab}`,
+    );
+  };
   return (
     <View style={styles.counts}>
-      <ThemedText type="small">
-        <ThemedText type="smallBold">{followers}</ThemedText> followers
-      </ThemedText>
-      <ThemedText type="small">
-        <ThemedText type="smallBold">{following}</ThemedText> following
-      </ThemedText>
+      <Pressable onPress={() => go('followers')} accessibilityRole="button">
+        <ThemedText type="small">
+          <ThemedText type="smallBold">{followers}</ThemedText> followers
+        </ThemedText>
+      </Pressable>
+      <Pressable onPress={() => go('following')} accessibilityRole="button">
+        <ThemedText type="small">
+          <ThemedText type="smallBold">{following}</ThemedText> following
+        </ThemedText>
+      </Pressable>
     </View>
   );
 }

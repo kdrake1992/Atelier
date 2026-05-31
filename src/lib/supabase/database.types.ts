@@ -1021,6 +1021,26 @@ export type Database = {
         }
         Returns: undefined
       }
+      followers_of: {
+        Args: { p: string }
+        Returns: {
+          avatar_path: string
+          display_name: string
+          id: string
+          username: string
+          viewer_follows: boolean
+        }[]
+      }
+      following_of: {
+        Args: { p: string }
+        Returns: {
+          avatar_path: string
+          display_name: string
+          id: string
+          username: string
+          viewer_follows: boolean
+        }[]
+      }
       is_blocked: { Args: { a: string; b: string }; Returns: boolean }
       is_community_member: {
         Args: { c: number; uid: string }
