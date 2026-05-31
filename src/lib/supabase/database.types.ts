@@ -1083,6 +1083,25 @@ export type Database = {
           following: number
         }[]
       }
+      search_users: {
+        Args: {
+          p_area_id?: number
+          p_gender?: Database["public"]["Enums"]["gender_t"]
+          p_hobby_id?: number
+          p_limit?: number
+          p_min_experience?: number
+          p_query?: string
+        }
+        Returns: {
+          area_id: number
+          area_label: string
+          avatar_path: string
+          display_name: string
+          id: string
+          username: string
+          viewer_follows: boolean
+        }[]
+      }
       send_message: {
         Args: {
           p_body: string
