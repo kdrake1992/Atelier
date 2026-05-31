@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
@@ -11,6 +12,7 @@ import { useSignUp } from '@/features/auth/hooks/useAuthActions';
 import { signupSchema, type SignupValues } from '@/features/auth/schemas';
 
 export default function SignupScreen() {
+  const { t } = useTranslation();
   const signUp = useSignUp();
   const { control, handleSubmit, formState } = useForm<SignupValues>({
     resolver: zodResolver(signupSchema),
@@ -24,15 +26,15 @@ export default function SignupScreen() {
   return (
     <Screen center>
       <View style={styles.form}>
-        <ThemedText type="subtitle">Create your account</ThemedText>
-        <ThemedText type="small">You must be 18 or older to use Atelier.</ThemedText>
+        <ThemedText type="subtitle">{t('auth.signupTitle')}</ThemedText>
+        <ThemedText type="small">{t('auth.ageNotice')}</ThemedText>
 
         <Controller
           control={control}
           name="email"
           render={({ field }) => (
             <TextField
-              label="Email"
+              label={t('auth.email')}
               autoCapitalize="none"
               autoComplete="email"
               keyboardType="email-address"
@@ -48,7 +50,7 @@ export default function SignupScreen() {
           name="password"
           render={({ field }) => (
             <TextField
-              label="Password"
+              label={t('auth.password')}
               secureTextEntry
               autoComplete="new-password"
               value={field.value}
@@ -63,7 +65,7 @@ export default function SignupScreen() {
           name="confirm"
           render={({ field }) => (
             <TextField
-              label="Confirm password"
+              label={t('auth.confirmPassword')}
               secureTextEntry
               autoComplete="new-password"
               value={field.value}
@@ -80,10 +82,14 @@ export default function SignupScreen() {
           </ThemedText>
         ) : null}
 
-        <Button title="Create account" loading={signUp.isPending} onPress={handleSubmit(onSubmit)} />
+        <Button
+          title={t('auth.createAccount')}
+          loading={signUp.isPending}
+          onPress={handleSubmit(onSubmit)}
+        />
 
         <Link href="/login" style={styles.link}>
-          <ThemedText type="linkPrimary">Already have an account? Log in</ThemedText>
+          <ThemedText type="linkPrimary">{t('auth.alreadyHaveAccount')}</ThemedText>
         </Link>
       </View>
     </Screen>

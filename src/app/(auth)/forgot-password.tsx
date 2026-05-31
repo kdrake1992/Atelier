@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 
@@ -14,6 +15,7 @@ const schema = z.object({ email: z.string().email('Enter a valid email') });
 type Values = z.infer<typeof schema>;
 
 export default function ForgotPasswordScreen() {
+  const { t } = useTranslation();
   const reset = useResetPassword();
   const { control, handleSubmit, formState } = useForm<Values>({
     resolver: zodResolver(schema),
@@ -25,20 +27,18 @@ export default function ForgotPasswordScreen() {
   return (
     <Screen center>
       <View style={styles.form}>
-        <ThemedText type="subtitle">Reset password</ThemedText>
+        <ThemedText type="subtitle">{t('auth.resetTitle')}</ThemedText>
         {reset.isSuccess ? (
-          <ThemedText>Check your email for a reset link.</ThemedText>
+          <ThemedText>{t('auth.resetSent')}</ThemedText>
         ) : (
           <>
-            <ThemedText type="small">
-              Enter your email and we&apos;ll send you a reset link.
-            </ThemedText>
+            <ThemedText type="small">{t('auth.resetHelp')}</ThemedText>
             <Controller
               control={control}
               name="email"
               render={({ field }) => (
                 <TextField
-                  label="Email"
+                  label={t('auth.email')}
                   autoCapitalize="none"
                   keyboardType="email-address"
                   value={field.value}
@@ -53,11 +53,15 @@ export default function ForgotPasswordScreen() {
                 {(reset.error as Error).message}
               </ThemedText>
             ) : null}
-            <Button title="Send reset link" loading={reset.isPending} onPress={handleSubmit(onSubmit)} />
+            <Button
+              title={t('auth.sendResetLink')}
+              loading={reset.isPending}
+              onPress={handleSubmit(onSubmit)}
+            />
           </>
         )}
         <Link href="/login" style={styles.link}>
-          <ThemedText type="linkPrimary">Back to log in</ThemedText>
+          <ThemedText type="linkPrimary">{t('auth.backToLogin')}</ThemedText>
         </Link>
       </View>
     </Screen>

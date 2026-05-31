@@ -1,4 +1,5 @@
 import { Stack, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -9,6 +10,7 @@ import { useTheme } from '@/hooks/use-theme';
 export default function SettingsIndexScreen() {
   const theme = useTheme();
   const router = useRouter();
+  const { t } = useTranslation();
 
   const Row = ({ label, href }: { label: string; href: string }) => (
     <Pressable
@@ -21,15 +23,16 @@ export default function SettingsIndexScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: 'Settings' }} />
+      <Stack.Screen options={{ title: t('settings.title') }} />
       <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={styles.scroll}>
-        <Row label="My hobbies" href="/settings/hobbies" />
-        <Row label="Atelier Plus" href="/settings/upgrade" />
-        <Row label="Privacy" href="/settings/privacy" />
-        <Row label="Blocked users" href="/settings/blocked" />
-        <Row label="Account & security" href="/settings/account" />
+        <Row label={t('settings.myHobbies')} href="/settings/hobbies" />
+        <Row label={t('settings.atelierPlus')} href="/settings/upgrade" />
+        <Row label={t('settings.language')} href="/settings/language" />
+        <Row label={t('settings.privacy')} href="/settings/privacy" />
+        <Row label={t('settings.blockedUsers')} href="/settings/blocked" />
+        <Row label={t('settings.account')} href="/settings/account" />
         <View style={styles.spacer} />
-        <Button title="Log out" variant="secondary" onPress={() => signOut()} />
+        <Button title={t('common.logout')} variant="secondary" onPress={() => signOut()} />
       </ScrollView>
     </>
   );

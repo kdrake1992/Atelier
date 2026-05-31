@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
@@ -11,6 +12,7 @@ import { useSignIn } from '@/features/auth/hooks/useAuthActions';
 import { loginSchema, type LoginValues } from '@/features/auth/schemas';
 
 export default function LoginScreen() {
+  const { t } = useTranslation();
   const signIn = useSignIn();
   const { control, handleSubmit, formState } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
@@ -23,16 +25,16 @@ export default function LoginScreen() {
     <Screen center>
       <View style={styles.form}>
         <ThemedText type="title" style={styles.brand}>
-          Atelier
+          {t('auth.brand')}
         </ThemedText>
-        <ThemedText type="subtitle">Welcome back</ThemedText>
+        <ThemedText type="subtitle">{t('auth.welcomeBack')}</ThemedText>
 
         <Controller
           control={control}
           name="email"
           render={({ field }) => (
             <TextField
-              label="Email"
+              label={t('auth.email')}
               autoCapitalize="none"
               autoComplete="email"
               keyboardType="email-address"
@@ -48,7 +50,7 @@ export default function LoginScreen() {
           name="password"
           render={({ field }) => (
             <TextField
-              label="Password"
+              label={t('auth.password')}
               secureTextEntry
               autoComplete="current-password"
               value={field.value}
@@ -65,14 +67,14 @@ export default function LoginScreen() {
           </ThemedText>
         ) : null}
 
-        <Button title="Log in" loading={signIn.isPending} onPress={handleSubmit(onSubmit)} />
+        <Button title={t('auth.login')} loading={signIn.isPending} onPress={handleSubmit(onSubmit)} />
 
         <View style={styles.links}>
           <Link href="/signup">
-            <ThemedText type="linkPrimary">Create account</ThemedText>
+            <ThemedText type="linkPrimary">{t('auth.createAccount')}</ThemedText>
           </Link>
           <Link href="/forgot-password">
-            <ThemedText type="link">Forgot password?</ThemedText>
+            <ThemedText type="link">{t('auth.forgotPassword')}</ThemedText>
           </Link>
         </View>
       </View>

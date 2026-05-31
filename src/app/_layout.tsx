@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useOnboardingStatus } from '@/features/auth/hooks/useOnboardingStatus';
+import { loadSavedLanguage } from '@/lib/i18n';
 import { queryClient } from '@/lib/query/queryClient';
 import { supabase } from '@/lib/supabase/client';
 import { useSessionStore } from '@/stores/session';
@@ -68,6 +69,10 @@ function useAuthGate() {
 function RootNavigator() {
   useAuthBootstrap();
   useAuthGate();
+  // Apply the saved language choice (overrides the device default) on start.
+  useEffect(() => {
+    loadSavedLanguage();
+  }, []);
   const initializing = useSessionStore((s) => s.initializing);
 
   if (initializing) {

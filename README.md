@@ -65,7 +65,7 @@ supabase/
 
 ## Status
 
-**Milestones 0–8 + 10 complete:**
+**Milestones 0–10 complete** (push delivery needs a device), plus seriousness scale and internationalization:
 - Scaffold, full Postgres schema with Row-Level Security, auth + redirect gate
 - Multi-step create-profile wizard (username, general-area, 1–2 hobbies + experience, gender, 18+, privacy)
 - Community board per hobby — sections, posts, comments, text search, new-post composer
@@ -79,7 +79,10 @@ supabase/
 - **Settings** (⚙️ on the Profile tab) — privacy toggles (visibility, who-can-message/follow, search/area/online), change password, disable/delete account
 - **Atelier Plus (paid tier)** — manage-hobbies screen + paywall; the hobby cap is DB-enforced by tier (free 1–2, Plus up to 10). Billing is a dev stub — wire RevenueCat (mobile) / Stripe (web) before launch.
 - **Moderation** — report users / posts (reason picker), block & unblock, blocked-users management screen; reports land in the `reports` table for an admin queue.
+- **Push notifications (M9)** — Expo push-token registration, a `notify-on-message` Edge Function, and a DB trigger (no-op until configured). Token storage verified; full device delivery needs an EAS project + the function deployed.
+- **Seriousness scale** — per-hobby 1–5 (relaxed → serious) next to experience, set in the wizard / manage-hobbies, shown on profiles, and filterable in Search.
+- **Internationalization** — device-language detection + a persistent in-app language switcher (Settings → Language) + RTL flag for Arabic. 24 languages selectable; **11 have core translations** (English, Spanish, French, German, Italian, Brazilian Portuguese, Russian, Japanese, Korean, Simplified + Traditional Chinese) covering navigation, common actions, auth, and settings — other strings/languages fall back to English (files ready for translators).
 
 All verified: TypeScript typecheck, web bundle, and multi-user API + realtime-delivery checks.
 
-Remaining roadmap — **M9:** push notifications (needs physical devices / Expo Push to verify).
+Before launch: real billing (RevenueCat/Stripe), push delivery (EAS + deploy the function), professional translations for the remaining strings/languages, and a hosted Supabase project + web host / EAS builds.

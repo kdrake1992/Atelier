@@ -1,4 +1,5 @@
 import { Tabs, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -38,17 +39,18 @@ function SettingsButton() {
 }
 
 export default function TabsLayout() {
+  const { t } = useTranslation();
   return (
     <Tabs screenOptions={{ headerShown: true }}>
       <Tabs.Screen
         name="index"
-        options={{ title: 'Home', headerRight: () => <MessagesButton /> }}
+        options={{ title: t('tabs.home'), headerRight: () => <MessagesButton /> }}
       />
-      <Tabs.Screen name="board" options={{ title: 'Board' }} />
-      <Tabs.Screen name="search" options={{ title: 'Search' }} />
+      <Tabs.Screen name="board" options={{ title: t('tabs.board') }} />
+      <Tabs.Screen name="search" options={{ title: t('tabs.search') }} />
       <Tabs.Screen
         name="profile"
-        options={{ title: 'Profile', headerRight: () => <SettingsButton /> }}
+        options={{ title: t('tabs.profile'), headerRight: () => <SettingsButton /> }}
       />
     </Tabs>
   );
