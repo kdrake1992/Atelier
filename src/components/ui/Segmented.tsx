@@ -23,7 +23,7 @@ export function Segmented<T extends string | number>({ options, value, onChange 
             accessibilityRole="button"
             accessibilityState={{ selected }}
             onPress={() => onChange(o.value)}
-            style={[styles.chip, { backgroundColor: selected ? '#3c87f7' : theme.backgroundElement }]}>
+            style={[styles.chip, { backgroundColor: selected ? theme.tint : theme.backgroundElement }]}>
             <ThemedText type="small" style={{ color: selected ? '#ffffff' : theme.text }}>
               {o.label}
             </ThemedText>

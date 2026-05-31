@@ -79,6 +79,8 @@ export default function SearchScreen() {
         data={results.data ?? []}
         keyExtractor={(u) => u.id}
         contentContainerStyle={styles.list}
+        refreshing={results.isRefetching}
+        onRefresh={() => results.refetch()}
         ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
         renderItem={({ item }) => (
           <View style={styles.row}>

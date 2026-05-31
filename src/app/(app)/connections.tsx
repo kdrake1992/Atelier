@@ -43,6 +43,8 @@ export default function ConnectionsScreen() {
           data={list.data ?? []}
           keyExtractor={(u) => u.id}
           contentContainerStyle={styles.list}
+          refreshing={list.isRefetching}
+          onRefresh={() => list.refetch()}
           ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
           renderItem={({ item }) => (
             <View style={styles.row}>

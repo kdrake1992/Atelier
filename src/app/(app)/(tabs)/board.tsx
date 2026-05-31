@@ -96,6 +96,8 @@ export default function BoardScreen() {
         renderItem={({ item }) => <PostCard post={item} />}
         ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
         contentContainerStyle={styles.list}
+        refreshing={posts.isRefetching}
+        onRefresh={() => posts.refetch()}
         ListEmptyComponent={
           posts.isLoading ? (
             <ActivityIndicator style={{ marginTop: 24 }} />

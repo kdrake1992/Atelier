@@ -32,6 +32,8 @@ export default function MessagesScreen() {
           data={threads.data ?? []}
           keyExtractor={(t) => t.conversation_id}
           contentContainerStyle={styles.list}
+          refreshing={threads.isRefetching}
+          onRefresh={() => threads.refetch()}
           ItemSeparatorComponent={() => (
             <View style={[styles.sep, { backgroundColor: theme.backgroundElement }]} />
           )}
