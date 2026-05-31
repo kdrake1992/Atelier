@@ -60,7 +60,15 @@ export default function PostDetailScreen() {
                   </ThemedText>
                 </Pressable>
               )
-            : undefined,
+            : () => (
+                <Pressable
+                  onPress={() => router.push(`/report?type=post&id=${postId}&label=post`)}
+                  style={{ paddingHorizontal: 16 }}>
+                  <ThemedText type="smallBold" themeColor="textSecondary">
+                    Report
+                  </ThemedText>
+                </Pressable>
+              ),
         }}
       />
       <KeyboardAvoidingView

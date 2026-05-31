@@ -1067,6 +1067,15 @@ export type Database = {
         Args: { p_conversation_id: string }
         Returns: undefined
       }
+      list_blocked: {
+        Args: never
+        Returns: {
+          avatar_path: string
+          display_name: string
+          id: string
+          username: string
+        }[]
+      }
       mark_read: { Args: { p_conversation_id: string }; Returns: undefined }
       max_hobbies_for_tier: {
         Args: { t: Database["public"]["Enums"]["subscription_tier_t"] }

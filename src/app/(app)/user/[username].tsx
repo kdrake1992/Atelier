@@ -1,9 +1,10 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/Button';
 import { useStartConversation } from '@/features/chat/hooks/useStartConversation';
+import { useToggleBlock } from '@/features/moderation/useModeration';
 import { Avatar } from '@/features/profile/components/Avatar';
 import { CountsRow, HobbyBadges, TagChips } from '@/features/profile/components/ProfileDetails';
 import { useProfileByUsername } from '@/features/profile/hooks/useProfileByUsername';
@@ -19,6 +20,7 @@ export default function UserProfileScreen() {
 
   const { data: profile, isLoading, error } = useProfileByUsername(username, viewerId);
   const toggleFollow = useToggleFollow(viewerId);
+  const toggleBlock = useToggleBlock();
   const startConv = useStartConversation();
 
   async function message() {
@@ -80,6 +82,32 @@ export default function UserProfileScreen() {
             </View>
           ) : null}
 
+          {!profile.isMe ? (
+            <View style={styles.modRow}>
+              <Pressable
+                onPress={() =>
+                  router.push(
+                    `/report?type=user&id=${profile.id}&label=${encodeURIComponent('@' + profile.username)}`,
+                  )
+                }>
+                <ThemedText type="small" themeColor="textSecondary">
+                  Report
+                </ThemedText>
+              </Pressable>
+              <Pressable
+                onPress={() =>
+                  toggleBlock.mutate(
+                    { targetId: profile.id, block: true },
+                    { onSuccess: () => router.back() },
+                  )
+                }>
+                <ThemedText type="small" style={{ color: '#e5484d' }}>
+                  Block
+                </ThemedText>
+              </Pressable>
+            </View>
+          ) : null}
+
           {startConv.isError ? (
             <ThemedText type="small" style={styles.error}>
               {(startConv.error as Error).message}
@@ -96,5 +124,6 @@ const styles = StyleSheet.create({
   scroll: { padding: 20, gap: 16 },
   header: { alignItems: 'center', gap: 4 },
   actions: { flexDirection: 'row', gap: 12 },
+  modRow: { flexDirection: 'row', gap: 24, marginTop: 4 },
   error: { color: '#e5484d' },
 });

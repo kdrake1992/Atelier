@@ -26,6 +26,7 @@ export default function SettingsIndexScreen() {
         <Row label="My hobbies" href="/settings/hobbies" />
         <Row label="Atelier Plus" href="/settings/upgrade" />
         <Row label="Privacy" href="/settings/privacy" />
+        <Row label="Blocked users" href="/settings/blocked" />
         <Row label="Account & security" href="/settings/account" />
         <View style={styles.spacer} />
         <Button title="Log out" variant="secondary" onPress={() => signOut()} />
