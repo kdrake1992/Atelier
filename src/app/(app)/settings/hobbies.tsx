@@ -22,6 +22,7 @@ export default function ManageHobbiesScreen() {
   const removeHobby = useRemoveHobby(userId);
   const [pick, setPick] = useState<number | null>(null);
   const [exp, setExp] = useState<number>(3);
+  const [ser, setSer] = useState<number>(3);
 
   const mine = (profile?.profile_hobbies ?? [])
     .map((h) => h.hobby)
@@ -33,7 +34,10 @@ export default function ManageHobbiesScreen() {
 
   function add() {
     if (pick == null) return;
-    addHobby.mutate({ hobbyId: pick, experience: exp }, { onSuccess: () => setPick(null) });
+    addHobby.mutate(
+      { hobbyId: pick, experience: exp, seriousness: ser },
+      { onSuccess: () => setPick(null) },
+    );
   }
 
   return (
@@ -89,12 +93,20 @@ export default function ManageHobbiesScreen() {
             {pick != null ? (
               <>
                 <ThemedText type="small" themeColor="textSecondary">
-                  Experience (1–5)
+                  Experience (1 new – 5 expert)
                 </ThemedText>
                 <Segmented
                   options={EXPERIENCE_LEVELS.map((n) => ({ label: String(n), value: n }))}
                   value={exp}
                   onChange={setExp}
+                />
+                <ThemedText type="small" themeColor="textSecondary">
+                  Seriousness (1 relaxed – 5 serious)
+                </ThemedText>
+                <Segmented
+                  options={EXPERIENCE_LEVELS.map((n) => ({ label: String(n), value: n }))}
+                  value={ser}
+                  onChange={setSer}
                 />
               </>
             ) : null}

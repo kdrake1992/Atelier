@@ -7,6 +7,7 @@ export type OnboardingHobby = {
   hobby_id: number;
   experience_level: number;
   is_primary: boolean;
+  seriousness: number;
 };
 
 export type CompleteOnboardingInput = {

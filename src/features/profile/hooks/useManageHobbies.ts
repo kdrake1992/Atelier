@@ -7,10 +7,19 @@ import { useSessionStore } from '@/stores/session';
 export function useAddHobby(userId?: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ hobbyId, experience }: { hobbyId: number; experience: number }) => {
+    mutationFn: async ({
+      hobbyId,
+      experience,
+      seriousness,
+    }: {
+      hobbyId: number;
+      experience: number;
+      seriousness: number;
+    }) => {
       const { error } = await supabase.rpc('add_hobby', {
         p_hobby_id: hobbyId,
         p_experience: experience,
+        p_seriousness: seriousness,
       });
       if (error) throw error;
     },

@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase/client';
 import type { FullProfile } from './useMyProfile';
 
 const SELECT =
-  'id, username, display_name, bio, avatar_path, gender, gender_visible, area:areas(id, display_name), profile_hobbies(experience_level, is_primary, hobby:hobbies(id, slug, display_name)), profile_tags(tag:tags(id, display_name))';
+  'id, username, display_name, bio, avatar_path, gender, gender_visible, area:areas(id, display_name), profile_hobbies(experience_level, is_primary, seriousness, hobby:hobbies(id, slug, display_name)), profile_tags(tag:tags(id, display_name))';
 
 export type OtherProfile = FullProfile & {
   followerCount: number;

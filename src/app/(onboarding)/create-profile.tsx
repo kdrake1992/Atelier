@@ -69,13 +69,21 @@ export default function CreateProfileWizard() {
         return [...next];
       }
       if (prev.length >= 2) return prev; // free tier cap
-      return [...prev, { hobby_id: hobbyId, experience_level: 3, is_primary: prev.length === 0 }];
+      return [
+        ...prev,
+        { hobby_id: hobbyId, experience_level: 3, seriousness: 3, is_primary: prev.length === 0 },
+      ];
     });
   }
 
   function setExperience(hobbyId: number, level: number) {
     setHobbies((prev) =>
       prev.map((h) => (h.hobby_id === hobbyId ? { ...h, experience_level: level } : h)),
+    );
+  }
+  function setSeriousness(hobbyId: number, level: number) {
+    setHobbies((prev) =>
+      prev.map((h) => (h.hobby_id === hobbyId ? { ...h, seriousness: level } : h)),
     );
   }
   function setPrimary(hobbyId: number) {
@@ -269,12 +277,20 @@ export default function CreateProfileWizard() {
                     ) : null}
                   </View>
                   <ThemedText type="small" themeColor="textSecondary">
-                    Experience (1–5)
+                    Experience (1 new – 5 expert)
                   </ThemedText>
                   <Segmented
                     options={EXPERIENCE_LEVELS.map((n) => ({ label: String(n), value: n }))}
                     value={h.experience_level}
                     onChange={(lvl) => setExperience(h.hobby_id, lvl)}
+                  />
+                  <ThemedText type="small" themeColor="textSecondary">
+                    Seriousness (1 relaxed – 5 serious)
+                  </ThemedText>
+                  <Segmented
+                    options={EXPERIENCE_LEVELS.map((n) => ({ label: String(n), value: n }))}
+                    value={h.seriousness}
+                    onChange={(lvl) => setSeriousness(h.hobby_id, lvl)}
                   />
                 </View>
               );

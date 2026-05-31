@@ -675,6 +675,7 @@ export type Database = {
           hobby_id: number
           is_primary: boolean
           profile_id: string
+          seriousness: number | null
         }
         Insert: {
           created_at?: string
@@ -682,6 +683,7 @@ export type Database = {
           hobby_id: number
           is_primary?: boolean
           profile_id: string
+          seriousness?: number | null
         }
         Update: {
           created_at?: string
@@ -689,6 +691,7 @@ export type Database = {
           hobby_id?: number
           is_primary?: boolean
           profile_id?: string
+          seriousness?: number | null
         }
         Relationships: [
           {
@@ -1008,7 +1011,11 @@ export type Database = {
     }
     Functions: {
       add_hobby: {
-        Args: { p_experience: number; p_hobby_id: number }
+        Args: {
+          p_experience: number
+          p_hobby_id: number
+          p_seriousness: number
+        }
         Returns: undefined
       }
       add_profile_tag: { Args: { p_label: string }; Returns: undefined }
@@ -1120,6 +1127,7 @@ export type Database = {
           p_hobby_id?: number
           p_limit?: number
           p_min_experience?: number
+          p_min_seriousness?: number
           p_query?: string
         }
         Returns: {

@@ -14,10 +14,13 @@ export function HobbyBadges({ hobbies }: { hobbies: ProfileHobby[] }) {
         <View
           key={h.hobby?.id ?? Math.random()}
           style={[styles.badge, { backgroundColor: theme.backgroundElement }]}>
-          <ThemedText type="small">
+          <ThemedText type="smallBold">
             {h.is_primary ? '★ ' : ''}
-            {h.hobby?.display_name} · {'●'.repeat(h.experience_level)}
-            {'○'.repeat(5 - h.experience_level)}
+            {h.hobby?.display_name}
+          </ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            skill {h.experience_level}/5
+            {h.seriousness ? ` · serious ${h.seriousness}/5` : ''}
           </ThemedText>
         </View>
       ))}
@@ -78,7 +81,7 @@ export function CountsRow({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  badge: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999 },
+  badge: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, gap: 2 },
   tagChip: { paddingVertical: 5, paddingHorizontal: 10, borderRadius: 8 },
   counts: { flexDirection: 'row', gap: 20 },
 });

@@ -38,6 +38,7 @@ export default function SearchScreen() {
   const [query, setQuery] = useState('');
   const [hobbyId, setHobbyId] = useState<number | null>(null);
   const [minExp, setMinExp] = useState<number>(0);
+  const [minSer, setMinSer] = useState<number>(0);
   const [gender, setGender] = useState<'any' | Gender>('any');
   const [myAreaOnly, setMyAreaOnly] = useState(false);
 
@@ -46,6 +47,7 @@ export default function SearchScreen() {
     query: debouncedQuery,
     hobbyId,
     minExperience: minExp || null,
+    minSeriousness: minSer || null,
     gender: gender === 'any' ? null : (gender as Gender),
     areaId: myAreaOnly ? (me?.area?.id ?? null) : null,
   });
@@ -63,8 +65,11 @@ export default function SearchScreen() {
           ))}
         </ScrollView>
 
-        <ThemedText type="smallBold">Min experience</ThemedText>
+        <ThemedText type="smallBold">Min experience{hobbyId == null ? ' (pick a hobby)' : ''}</ThemedText>
         <Segmented options={EXPERIENCE_OPTS} value={minExp} onChange={setMinExp} />
+
+        <ThemedText type="smallBold">Min seriousness{hobbyId == null ? ' (pick a hobby)' : ''}</ThemedText>
+        <Segmented options={EXPERIENCE_OPTS} value={minSer} onChange={setMinSer} />
 
         <ThemedText type="smallBold">Gender</ThemedText>
         <Segmented options={GENDER_OPTS} value={gender} onChange={setGender} />
