@@ -1,1 +1,77 @@
 # Atelier
+
+A social app for finding people and communities who share your hobbies — like HelloTalk, but for hobbies instead of languages. Each hobby has its own community board with its own vocabulary, sections, and filters.
+
+One codebase (Expo / React Native + React Native Web) runs on **iOS, Android, and web**, backed by **Supabase** (Postgres + Auth + Realtime + Storage + Row-Level Security).
+
+> Full product/architecture plan: `~/.claude/plans/hello-so-i-want-hashed-petal.md`
+
+## Prerequisites
+
+- **Node.js** 20+ (this project was set up on Node 24 LTS)
+- **Docker Desktop** — required to run the local Supabase stack
+- That's it — the Supabase CLI is installed as a dev dependency.
+
+## First-time setup
+
+```bash
+npm install                 # install dependencies
+npm run supabase:start      # boot local Supabase (first run pulls Docker images — slow)
+npm run gen:types           # generate typed DB bindings from the schema
+```
+
+`supabase:start` applies the migration in `supabase/migrations/` and the seed in `supabase/seed.sql` (the five launch hobbies + their boards). When it finishes it prints local URLs and keys; the defaults already match `.env`.
+
+Copy `.env.example` to `.env` if you don't have one (it points at local Supabase).
+
+## Running the app
+
+```bash
+npm run web        # open in a browser
+npm run ios        # iOS simulator (macOS only)
+npm run android    # Android emulator
+npm start          # dev server with a QR code for Expo Go on a physical device
+```
+
+## Useful commands
+
+| Command | What it does |
+|---|---|
+| `npm run typecheck` | TypeScript check (no emit) |
+| `npm run lint` | Lint |
+| `npm run db:reset` | Drop + recreate the local DB, re-apply migrations + seed |
+| `npm run gen:types` | Regenerate `src/lib/supabase/database.types.ts` (run after every migration) |
+| `npm run supabase:stop` | Stop the local Supabase stack |
+
+Supabase Studio (local DB browser) runs at http://127.0.0.1:54323 while Supabase is up.
+
+## Project structure
+
+```
+src/
+  app/            Expo Router routes (and web URLs)
+    (auth)/       login, signup, forgot-password
+    (onboarding)/ create-profile (the gate)
+    (app)/        authenticated area
+      (tabs)/     Home · Board · Search · Profile
+  features/       domain logic by feature (auth, profile, board, chat, …)
+  components/     shared UI (ui/, layout/, themed primitives)
+  lib/            supabase client, query client, env
+  stores/         zustand stores (session, …)
+supabase/
+  migrations/     SQL schema (tables, RLS, triggers, RPCs)
+  seed.sql        launch hobbies + boards + vocabulary
+```
+
+## Status
+
+**Milestones 0 & 1 complete (the Lean MVP):**
+- Scaffold, full Postgres schema with Row-Level Security, auth + redirect gate
+- Multi-step create-profile wizard (username, general-area, 1–2 hobbies + experience, gender, 18+, privacy)
+- Community board per hobby — sections, posts, comments, text search, new-post composer
+- Profiles (self + others), avatar upload, follow/unfollow, "Message" button
+- Real-time 1:1 chat — live inbox with unread badges, optimistic send, blocks + who-can-message enforced
+
+All verified: TypeScript typecheck, web bundle, and two-user API + realtime-delivery checks.
+
+Next up — **Milestone 2:** Home post composer + feed. See the plan for the full roadmap (follows lists, search filters, groups, settings, paid tier, push, moderation).
