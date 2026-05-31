@@ -65,7 +65,7 @@ supabase/
 
 ## Status
 
-**Milestones 0–4 complete:**
+**Milestones 0–5 complete:**
 - Scaffold, full Postgres schema with Row-Level Security, auth + redirect gate
 - Multi-step create-profile wizard (username, general-area, 1–2 hobbies + experience, gender, 18+, privacy)
 - Community board per hobby — sections, posts, comments, text search, new-post composer
@@ -74,7 +74,8 @@ supabase/
 - **Home feed** — composer (text / image / public-or-followers visibility / hobby tag), likes, comments, delete-your-own; the **messages inbox now lives behind a 💬 icon** in the Home header
 - **Follower / following lists** — tappable counts open list screens with inline follow/unfollow (block-aware)
 - **People search** — Search tab with text + hobby / min-experience / gender / my-area filters; honors the `show_in_search` privacy flag, gender visibility, and blocks
+- **Group chat** — create a group from people you follow, group thread (realtime), leave/mute; groups share the inbox with 1:1 chats
 
-All verified: TypeScript typecheck, web bundle, and two-user API + realtime-delivery checks.
+All verified: TypeScript typecheck, web bundle, and multi-user API + realtime-delivery checks.
 
-Next up — **Milestone 5:** groups / group chat. See the plan for the full roadmap (settings, paid tier, push, moderation).
+Next up — **Milestone 6/7:** profile tags + photo polish, then settings (privacy, change password, disable/delete). See the plan for the full roadmap (paid tier, push, moderation).

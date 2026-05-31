@@ -1021,6 +1021,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      create_group_conversation: {
+        Args: { p_member_ids: string[]; p_title: string }
+        Returns: string
+      }
       followers_of: {
         Args: { p: string }
         Returns: {
@@ -1050,6 +1054,10 @@ export type Database = {
         Args: { conv: string; uid: string }
         Returns: boolean
       }
+      leave_conversation: {
+        Args: { p_conversation_id: string }
+        Returns: undefined
+      }
       mark_read: { Args: { p_conversation_id: string }; Returns: undefined }
       max_hobbies_for_tier: {
         Args: { t: Database["public"]["Enums"]["subscription_tier_t"] }
@@ -1059,12 +1067,16 @@ export type Database = {
         Args: never
         Returns: {
           conversation_id: string
+          is_muted: boolean
           last_message_at: string
           last_message_preview: string
+          member_count: number
           other_avatar_path: string
           other_display_name: string
           other_id: string
           other_username: string
+          title: string
+          type: Database["public"]["Enums"]["conversation_type_t"]
           unread: number
         }[]
       }

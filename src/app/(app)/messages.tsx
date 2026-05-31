@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { useThreads } from '@/features/chat/hooks/useThreads';
+import { threadTitle } from '@/features/chat/types';
 import { Avatar } from '@/features/profile/components/Avatar';
 import { useTheme } from '@/hooks/use-theme';
 import { timeAgo } from '@/utils/time';
@@ -15,7 +16,17 @@ export default function MessagesScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ headerShown: true, title: 'Messages' }} />
+      <Stack.Screen
+        options={{
+          headerShown: true,
+          title: 'Messages',
+          headerRight: () => (
+            <Pressable onPress={() => router.push('/new-group')} style={{ paddingHorizontal: 16 }}>
+              <ThemedText type="linkPrimary">New group</ThemedText>
+            </Pressable>
+          ),
+        }}
+      />
       <View style={[styles.root, { backgroundColor: theme.background }]}>
         <FlashList
           data={threads.data ?? []}
@@ -24,12 +35,18 @@ export default function MessagesScreen() {
           ItemSeparatorComponent={() => (
             <View style={[styles.sep, { backgroundColor: theme.backgroundElement }]} />
           )}
-          renderItem={({ item }) => (
+          renderItem={({ item }) => {
+            const name = threadTitle(item);
+            return (
             <Pressable style={styles.row} onPress={() => router.push(`/chat/${item.conversation_id}`)}>
-              <Avatar path={item.other_avatar_path} name={item.other_display_name} size={48} />
+              <Avatar
+                path={item.type === 'group' ? null : item.other_avatar_path}
+                name={name}
+                size={48}
+              />
               <View style={styles.rowText}>
                 <ThemedText type="smallBold" numberOfLines={1}>
-                  {item.other_display_name}
+                  {item.type === 'group' ? `👥 ${name}` : name}
                 </ThemedText>
                 <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
                   {item.last_message_preview ?? 'Say hello 👋'}
@@ -46,7 +63,8 @@ export default function MessagesScreen() {
                 ) : null}
               </View>
             </Pressable>
-          )}
+            );
+          }}
           ListEmptyComponent={
             threads.isLoading ? (
               <ActivityIndicator style={{ marginTop: 32 }} />
